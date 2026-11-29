@@ -19,8 +19,15 @@ class SileoAppDelegate: UIResponder, UIApplicationDelegate {
     public var window: UIWindow?
     private var didConfigureInterface = false
 
+    static func main() {
+        SileoNetworkStorage.configure()
+        _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(SileoAppDelegate.self))
+    }
+
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        // 后台启动可能没有 Scene；任务必须在应用启动结束前注册，不能等待窗口创建。
+        registerBackgroundTasks()
         prepareProcessLaunch()
         // 无 scene 的旧路径仍可能带 window；有 scene 时 window 在 SceneDelegate 里再挂上。
         if window != nil {
@@ -40,6 +47,17 @@ class SileoAppDelegate: UIResponder, UIApplicationDelegate {
     func attachMainWindow(_ window: UIWindow) {
         self.window = window
         configureInterfaceIfNeeded()
+    }
+
+    private func registerBackgroundTasks() {
+        if #available(iOS 13.0, *) {
+            BGTaskScheduler.shared.register(forTaskWithIdentifier: "sileo.backgroundrefresh",
+                                            using: nil) { [weak self] task in
+                self?.handleRefreshTask(task as! BGAppRefreshTask)
+            }
+        } else {
+            UIApplication.shared.setMinimumBackgroundFetchInterval(4 * 3600)
+        }
     }
 
     private func prepareProcessLaunch() {
@@ -135,15 +153,6 @@ class SileoAppDelegate: UIResponder, UIApplicationDelegate {
                     }
                 }
             }
-        }
-        
-        if #available(iOS 13.0, *) {
-            BGTaskScheduler.shared.register(forTaskWithIdentifier: "sileo.backgroundrefresh",
-                                            using: nil) { [weak self] task in
-                self?.handleRefreshTask(task as! BGAppRefreshTask)
-            }
-        } else {
-            UIApplication.shared.setMinimumBackgroundFetchInterval(4 * 3600)
         }
         
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) {_, _ in

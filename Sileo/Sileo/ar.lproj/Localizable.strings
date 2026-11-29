@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "إلغاء التنزيلات";
 
 "Package_Upgrade_Action" = "ترقية";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "إعادة التثبيت";
 "Package_Uninstall_Action" = "إلغاء التثبيت";
 "Package_Modify_Action" = "تعديل";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "لا توجد حزم جديدة";
 "News_Check_Later" = "لا توجد حزم جديدة مفهرسة حتى الآن. عُدّ في غضون ساعات قليله, ويجب أن تشاهد الحزم تبدأ تظهر هنا كما الحصول على تحديث المستودعات.";
+"News_Load_Failed" = "تعذّر تحميل سجل الحزم";
+"News_Tap_To_Retry" = "اضغط لإعادة المحاولة.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "تثبيت";
@@ -237,7 +240,7 @@
 
 "Copy_ID" = "نسخ المعرف";
 "Canister_Policy" = "سياسة خصوصية Canister";
-"Download_Analytics" = "تنزيل التحليلات";
+"Download_Analytics" = "إحصاءات التنزيل";
 "Provided_Canister" = "مقدمة من Canister";
 "Data_Collected" = "تستخدم البيانات التي يتم تجميعها لتحديث صفحة مميز والتوصية بالمصادر المختلفة.";
 "Change_Later" = "يمكنك دائمًا تغيير اختيارك لاحقًا.";

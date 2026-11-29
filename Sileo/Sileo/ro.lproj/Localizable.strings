@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "Anulați descărcări";
 
 "Package_Upgrade_Action" = "Actualizați";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Reinstalați";
 "Package_Uninstall_Action" = "Dezinstalați";
 "Package_Modify_Action" = "Modificați";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "Niciun Pachet Nou";
 "News_Check_Later" = "Încă nu sunt pachete noi indexate. Veniți înapoi mai târziu și în cursul actualizarea repozitorile va vedeți pachete noi.";
+"News_Load_Failed" = "Istoricul pachetelor nu a putut fi încărcat";
+"News_Tap_To_Retry" = "Atingeți pentru a încerca din nou.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "De instalat";
@@ -236,14 +239,14 @@
 "View_Depiction" = "Deschideți descrierea";
 
 "Copy_ID" = "Copiază ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "Politica de confidențialitate Canister";
+"Download_Analytics" = "Statistici de descărcare";
+"Provided_Canister" = "Furnizat de Canister";
+"Data_Collected" = "Datele colectate sunt folosite pentru a actualiza pagina cu conținut recomandat și diverse surse de recomandări.";
+"Change_Later" = "Îți poți schimba oricând alegerea mai târziu.";
+"Whats_Collected" = "Ce date sunt colectate";
+"Non_Identifying" = "Sunt colectate doar informații despre pachete și dispozitiv care nu permit identificarea ta.";
+"Privacy_Policy" = "Politica de confidențialitate";
 
 "Package_Copy_Download_URL_Action" = "Copiază linkul";
 "Package_Copy_Download_URL_Success" = "URL-ul de descărcare a fost copiat.";

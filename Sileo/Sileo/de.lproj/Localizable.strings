@@ -52,6 +52,7 @@ Das Entfernen dieser Daten kann zu irreversiblen Schäden an Ihrem Gerät führe
 "Queue_Cancel_Downloads" = "Downloads abbrechen";
 
 "Package_Upgrade_Action" = "Aktualisieren";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Neu installieren";
 "Package_Uninstall_Action" = "Entfernen";
 "Package_Modify_Action" = "Ändern";
@@ -71,6 +72,8 @@ Das Entfernen dieser Daten kann zu irreversiblen Schäden an Ihrem Gerät führe
 
 "No_New_Packages" = "Keine neuen Pakete";
 "News_Check_Later" = "Es sind noch keine neuen Pakete indexiert. Komme in ein paar Stunden zurück und du solltest sehen, dass Pakete hier angezeigt werden, wenn die Quellen aktualisiert wurden.";
+"News_Load_Failed" = "Paketverlauf konnte nicht geladen werden";
+"News_Tap_To_Retry" = "Tippe, um es erneut zu versuchen.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "Installiere";
@@ -239,7 +242,7 @@ Die Quelle ist möglicherweise offline oder du hast sie falsch eingegeben. Möch
 
 "Copy_ID" = "ID kopieren";
 "Canister_Policy" = "Canister Datenschutzerklärung";
-"Download_Analytics" = "Analyse herunterladen";
+"Download_Analytics" = "Downloadstatistiken";
 "Provided_Canister" = "Bereitgestellt von Canister";
 "Data_Collected" = "Die gesammelten Daten werden verwendet, um die Highlight-Seite und verschiedene Empfehlungen zu aktualisieren.";
 "Change_Later" = "Du kannst deine Auswahl jederzeit ändern.";

@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "Отменить загрузки";
 
 "Package_Upgrade_Action" = "Обновить";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Переустановить";
 "Package_Uninstall_Action" = "Удалить";
 "Package_Modify_Action" = "Изменить";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "Нет новых пакетов";
 "News_Check_Later" = "Еще нет новых проиндексированных пакетов. Вернитесь через несколько часов, и вы должны увидеть, как пакеты начинают появляться здесь по мере обновления репозиториев.";
+"News_Load_Failed" = "Не удалось загрузить историю пакетов";
+"News_Tap_To_Retry" = "Нажмите, чтобы повторить попытку.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "Установка";
@@ -236,14 +239,14 @@
 "View_Depiction" = "Посмотреть описание";
 
 "Copy_ID" = "Скопировать ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "Политика конфиденциальности Canister";
+"Download_Analytics" = "Статистика загрузок";
+"Provided_Canister" = "Предоставлено Canister";
+"Data_Collected" = "Собранные данные используются для обновления страницы избранного и различных источников рекомендаций.";
+"Change_Later" = "Вы всегда можете изменить свой выбор позже.";
+"Whats_Collected" = "Какие данные собираются";
+"Non_Identifying" = "Собираются только сведения о пакетах и данные устройства, не позволяющие установить вашу личность.";
+"Privacy_Policy" = "Политика конфиденциальности";
 
 "Package_Copy_Download_URL_Action" = "Скопировать ссылку";
 "Package_Copy_Download_URL_Success" = "Ссылка для загрузки скопирована.";

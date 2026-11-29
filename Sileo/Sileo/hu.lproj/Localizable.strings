@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "Cancel Downloads";
 
 "Package_Upgrade_Action" = "Frissítés";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Újratelepítés";
 "Package_Uninstall_Action" = "Eltávolítás";
 "Package_Modify_Action" = "Módosítás";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "No New Packages";
 "News_Check_Later" = "There are no new packages indexed yet. Come back in a few hours and you should see packages start showing up here as repos get updated.";
+"News_Load_Failed" = "Nem sikerült betölteni a csomagelőzményeket";
+"News_Tap_To_Retry" = "Koppints az újrapróbálkozáshoz.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "Telepítés";
@@ -236,14 +239,14 @@
 "View_Depiction" = "Leírás megtekintése";
 
 "Copy_ID" = "Copy ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "A Canister adatvédelmi szabályzata";
+"Download_Analytics" = "Letöltési statisztikák";
+"Provided_Canister" = "A Canister szolgáltatása";
+"Data_Collected" = "Az összegyűjtött adatokat a kiemelt tartalmak oldalának és különféle ajánlási forrásoknak a frissítésére használjuk.";
+"Change_Later" = "A választásodat később bármikor módosíthatod.";
+"Whats_Collected" = "Milyen adatokat gyűjtünk";
+"Non_Identifying" = "Csak a csomagokra vonatkozó információkat és az azonosításodra nem alkalmas eszközadatokat gyűjtjük.";
+"Privacy_Policy" = "Adatvédelmi szabályzat";
 
 "Package_Copy_Download_URL_Action" = "Link másolása";
 "Package_Copy_Download_URL_Success" = "Letöltési hivatkozás másolva.";

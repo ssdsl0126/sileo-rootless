@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "Cancel Downloads";
 
 "Package_Upgrade_Action" = "Mettre à jour";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Réinstaller";
 "Package_Uninstall_Action" = "Supprimer";
 "Package_Modify_Action" = "Modifier";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "No New Packages";
 "News_Check_Later" = "There are no new packages indexed yet. Come back in a few hours and you should see packages start showing up here as repos get updated.";
+"News_Load_Failed" = "Impossible de charger l’historique des paquets";
+"News_Tap_To_Retry" = "Touchez pour réessayer.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "Installer";
@@ -236,14 +239,14 @@
 "View_Depiction" = "Voir la description";
 
 "Copy_ID" = "Copy ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "Politique de confidentialité de Canister";
+"Download_Analytics" = "Statistiques de téléchargement";
+"Provided_Canister" = "Fourni par Canister";
+"Data_Collected" = "Les données recueillies servent à mettre à jour la page « À l’affiche » et diverses sources de recommandations.";
+"Change_Later" = "Vous pouvez toujours modifier votre choix plus tard.";
+"Whats_Collected" = "Quelles données sont recueillies";
+"Non_Identifying" = "Seules des informations sur les paquets et des données sur l’appareil ne permettant pas de vous identifier sont recueillies.";
+"Privacy_Policy" = "Politique de confidentialité";
 
 "Package_Copy_Download_URL_Action" = "Copier le lien";
 "Package_Copy_Download_URL_Success" = "URL de téléchargement copiée.";

@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "Anuluj Pobieranie";
 
 "Package_Upgrade_Action" = "Aktualizuj";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Przeinstaluj";
 "Package_Uninstall_Action" = "Odinstaluj";
 "Package_Modify_Action" = "Modyfikuj";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "Brak Nowych Pakietów";
 "News_Check_Later" = "Nie zindeksowano nowych pakietów. Wróć tu za parę godzin, a zobaczysz jak nowe pakiety pojawiają się wraz z aktualizacją repozytoriów.";
+"News_Load_Failed" = "Nie udało się wczytać historii pakietów";
+"News_Tap_To_Retry" = "Stuknij, aby spróbować ponownie.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "Zainstaluj";
@@ -237,7 +240,7 @@
 
 "Copy_ID" = "Kopiuj ID";
 "Canister_Policy" = "Polityka Prywatności Canister";
-"Download_Analytics" = "Pobierz dane analityczne";
+"Download_Analytics" = "Statystyki pobierania";
 "Provided_Canister" = "Dostarczone przez Canister";
 "Data_Collected" = "Zebrane dane są używane by zaaktualizować stronę wyróżnione, oraz do rekomendowania źródeł.";
 "Change_Later" = "Zawsze możesz zmienić swoją decyzję.";

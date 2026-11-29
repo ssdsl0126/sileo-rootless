@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "取消下载";
 
 "Package_Upgrade_Action" = "更新";
+"Package_Downgrade_Action" = "降级";
 "Package_Reinstall_Action" = "重新安装";
 "Package_Uninstall_Action" = "卸载";
 "Package_Modify_Action" = "更改";
@@ -76,6 +77,8 @@
 
 "No_New_Packages" = "没有新的软件包";
 "News_Check_Later" = "还没有新的软件包被列出。等数个小时后再回来，随着软件源更新，你应该会看到这里开始出现软件包。";
+"News_Load_Failed" = "无法读取软件包历史";
+"News_Tap_To_Retry" = "轻点重试。";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "安装";
@@ -242,11 +245,11 @@
 "View_Depiction" = "查看介绍";
 
 "Copy_ID" = "复制 ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "Canister 隐私政策";
+"Download_Analytics" = "下载统计";
+"Provided_Canister" = "由 Canister 提供";
+"Data_Collected" = "收集的数据用于更新精选页面和各类推荐来源。";
+"Change_Later" = "你可以随时更改选择。";
+"Whats_Collected" = "收集哪些信息";
+"Non_Identifying" = "仅收集软件包信息和无法用于识别你身份的设备信息。";
+"Privacy_Policy" = "隐私政策";

@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "Скасувати завантаження";
 
 "Package_Upgrade_Action" = "Оновити";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Перевстановити";
 "Package_Uninstall_Action" = "Видалити";
 "Package_Modify_Action" = "Змінити";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "Немає нових пакетів";
 "News_Check_Later" = "Наразі не проіндексовано жодного нового пакунка. Поверніться через кілька годин і ви побачите, що пакунки почнуть з'являтися тут по мірі оновлення репозиторіїв.";
+"News_Load_Failed" = "Не вдалося завантажити історію пакунків";
+"News_Tap_To_Retry" = "Торкніться, щоб повторити спробу.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "Інсталювати";
@@ -236,14 +239,14 @@
 "View_Depiction" = "Переглянути опис";
 
 "Copy_ID" = "Скопіювати ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "Політика конфіденційності Canister";
+"Download_Analytics" = "Статистика завантажень";
+"Provided_Canister" = "Надано Canister";
+"Data_Collected" = "Зібрані дані використовуються для оновлення сторінки рекомендованого вмісту та різних джерел рекомендацій.";
+"Change_Later" = "Ви завжди можете змінити свій вибір пізніше.";
+"Whats_Collected" = "Які дані збираються";
+"Non_Identifying" = "Збираються лише відомості про пакунки та дані пристрою, що не дають змоги встановити вашу особу.";
+"Privacy_Policy" = "Політика конфіденційності";
 
 "Package_Copy_Download_URL_Action" = "Скопіювати посилання";
 "Package_Copy_Download_URL_Success" = "Посилання для завантаження скопійовано.";

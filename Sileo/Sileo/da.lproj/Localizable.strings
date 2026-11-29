@@ -46,6 +46,7 @@
 "Queue_Clear_Button" = "Clear Queue";
 
 "Package_Upgrade_Action" = "Upgrade";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Reinstall";
 "Package_Uninstall_Action" = "Uninstall";
 "Package_Modify_Action" = "Modify";
@@ -62,6 +63,9 @@
 "Package_Wishlist_Add" = "Add to Wishlist";
 "Package_Wishlist_Remove" = "Remove from Wishlist";
 "Wishlist" = "Wishlist";
+
+"News_Load_Failed" = "Pakkehistorikken kunne ikke indlæses";
+"News_Tap_To_Retry" = "Tryk for at prøve igen.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "Install";
@@ -180,6 +184,15 @@
 
 // Depcitions
 "View_Depiction" = "View Depiction";
+
+"Canister_Policy" = "Canisters privatlivspolitik";
+"Download_Analytics" = "Downloadstatistik";
+"Provided_Canister" = "Leveret af Canister";
+"Data_Collected" = "De indsamlede data bruges til at opdatere siden med udvalgt indhold og forskellige anbefalingskilder.";
+"Change_Later" = "Du kan altid ændre dit valg senere.";
+"Whats_Collected" = "Hvilke data indsamles";
+"Non_Identifying" = "Der indsamles kun pakkeoplysninger og enhedsoplysninger, som ikke kan identificere dig.";
+"Privacy_Policy" = "Privatlivspolitik";
 
 "Package_Copy_Download_URL_Action" = "Kopiér link";
 "Package_Copy_Download_URL_Success" = "Downloadlink kopieret.";

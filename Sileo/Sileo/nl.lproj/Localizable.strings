@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "Annuleer Downloads";
 
 "Package_Upgrade_Action" = "Upgrade";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Herinstalleer";
 "Package_Uninstall_Action" = "Deinstalleer";
 "Package_Modify_Action" = "Bewerk";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "Geen Nieuwe Pakketten";
 "News_Check_Later" = "Er zijn nog geen nieuwe pakketten geïndexeerd. Kom terug in een paar uur wanneer pakketten hier zichtbaar worden nadat bronnen geüpdated worden.";
+"News_Load_Failed" = "Pakketgeschiedenis kon niet worden geladen";
+"News_Tap_To_Retry" = "Tik om het opnieuw te proberen.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "Installeren";
@@ -236,14 +239,14 @@
 "View_Depiction" = "Zie Afbeelding";
 
 "Copy_ID" = "Copy ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "Privacybeleid van Canister";
+"Download_Analytics" = "Downloadstatistieken";
+"Provided_Canister" = "Aangeboden door Canister";
+"Data_Collected" = "De verzamelde gegevens worden gebruikt om de pagina met uitgelichte inhoud en verschillende aanbevelingsbronnen bij te werken.";
+"Change_Later" = "Je kunt je keuze later altijd wijzigen.";
+"Whats_Collected" = "Welke gegevens worden verzameld";
+"Non_Identifying" = "Er worden alleen pakketgegevens en apparaatgegevens verzameld waarmee je niet kunt worden geïdentificeerd.";
+"Privacy_Policy" = "Privacybeleid";
 
 "Package_Copy_Download_URL_Action" = "Kopieer link";
 "Package_Copy_Download_URL_Success" = "Downloadlink gekopieerd.";

@@ -13,3 +13,6 @@
 /packages/
 /work/
 /.deriveddata*/
+local-sources/
+/Deps/LNPopupController/.build/
+/Deps/LNPopupController/.swiftpm/

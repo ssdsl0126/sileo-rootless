@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "Avbryt Nedladdningar";
 
 "Package_Upgrade_Action" = "Uppgradera";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Installera Om";
 "Package_Uninstall_Action" = "Avinstallera";
 "Package_Modify_Action" = "Modifiera";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "Inga Nya Paket";
 "News_Check_Later" = "Det finns inga nya paket indexerade än. Kom tillbaka om några timmar och du borde se paket börja dyka upp här när källorna uppdateras.";
+"News_Load_Failed" = "Det gick inte att läsa in pakethistoriken";
+"News_Tap_To_Retry" = "Tryck för att försöka igen.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "Installera";
@@ -236,14 +239,14 @@
 "View_Depiction" = "Visa Skildring";
 
 "Copy_ID" = "Copy ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "Canisters integritetspolicy";
+"Download_Analytics" = "Nedladdningsstatistik";
+"Provided_Canister" = "Tillhandahålls av Canister";
+"Data_Collected" = "Insamlade data används för att uppdatera sidan med utvalt innehåll och olika rekommendationskällor.";
+"Change_Later" = "Du kan alltid ändra ditt val senare.";
+"Whats_Collected" = "Vilka uppgifter samlas in";
+"Non_Identifying" = "Endast paketinformation och enhetsinformation som inte kan identifiera dig samlas in.";
+"Privacy_Policy" = "Integritetspolicy";
 
 "Package_Copy_Download_URL_Action" = "Kopiera länk";
 "Package_Copy_Download_URL_Success" = "Nedladdningslänk kopierad.";

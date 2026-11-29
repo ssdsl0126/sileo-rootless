@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "Cancel Downloads";
 
 "Package_Upgrade_Action" = "Upgrade";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Reinstall";
 "Package_Uninstall_Action" = "Uninstall";
 "Package_Modify_Action" = "Modify";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "No New Packages";
 "News_Check_Later" = "There are no new packages indexed yet. Come back in a few hours and you should see packages start showing up here as repos get updated.";
+"News_Load_Failed" = "Не може да се вчита историјата на пакетите";
+"News_Tap_To_Retry" = "Допрете за да се обидете повторно.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "Install";
@@ -236,14 +239,14 @@
 "View_Depiction" = "View Depiction";
 
 "Copy_ID" = "Copy ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "Политика за приватност на Canister";
+"Download_Analytics" = "Статистика за преземања";
+"Provided_Canister" = "Обезбедено од Canister";
+"Data_Collected" = "Собраните податоци се користат за ажурирање на страницата со издвоени содржини и разни извори на препораки.";
+"Change_Later" = "Секогаш можете подоцна да го промените вашиот избор.";
+"Whats_Collected" = "Кои податоци се собираат";
+"Non_Identifying" = "Се собираат само информации за пакетите и податоци за уредот што не овозможуваат ваша идентификација.";
+"Privacy_Policy" = "Политика за приватност";
 
 "Package_Copy_Download_URL_Action" = "Копирај врска";
 "Package_Copy_Download_URL_Success" = "Врската за преземање е копирана.";

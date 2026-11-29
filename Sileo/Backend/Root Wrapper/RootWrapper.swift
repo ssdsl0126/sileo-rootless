@@ -309,6 +309,36 @@ func moveFileAsRoot(from: URL, to: URL) {
     #endif
 }
 
+func replacePackageIndex(from: URL, to: URL) throws {
+    let partial = to.deletingLastPathComponent().appendingPathComponent("partial", isDirectory: true)
+    let staged = partial.appendingPathComponent("\(UUID().uuidString)-\(to.lastPathComponent)")
+    defer { deleteFileAsRoot(staged) }
+
+    // 先移动到目标卷的临时目录，再用一次重命名替换旧索引。
+    #if targetEnvironment(simulator) || TARGET_SANDBOX
+    try FileManager.default.createDirectory(at: partial, withIntermediateDirectories: true)
+    try FileManager.default.moveItem(at: from, to: staged)
+    guard Darwin.rename(staged.path, to.path) == 0 else {
+        throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
+    }
+    #else
+    let commands = [
+        [CommandPath.mkdir, "-p", partial.path],
+        [CommandPath.mv, from.path, staged.path],
+        [CommandPath.chown, "0:0", staged.path],
+        [CommandPath.chmod, "0644", staged.path],
+        [CommandPath.mv, "-f", staged.path, to.path]
+    ]
+    for command in commands {
+        let (status, _, output) = spawnAsRoot(args: command)
+        guard status == 0 else {
+            throw NSError(domain: NSPOSIXErrorDomain, code: Int(EIO),
+                          userInfo: [NSLocalizedDescriptionKey: output.isEmpty ? "Could not replace package index (\(status))" : output])
+        }
+    }
+    #endif
+}
+
 func ensureDirectoryAsRoot(_ url: URL, owner: String = CommandPath.group) {
     #if targetEnvironment(simulator) || TARGET_SANDBOX
     try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)

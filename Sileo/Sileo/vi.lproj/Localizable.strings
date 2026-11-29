@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "Hủy tải về";
 
 "Package_Upgrade_Action" = "Nâng cấp";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Cài đặt lại";
 "Package_Uninstall_Action" = "Gỡ cài đặt";
 "Package_Modify_Action" = "Sửa đổi";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "Không có gói mới";
 "News_Check_Later" = "Không có gói mới nào được tìm thấy. Quay trở lại trong vài giờ và bạn sẽ thấy các gói hiện lên khi mà các nguồn được cập nhật.";
+"News_Load_Failed" = "Không thể tải lịch sử gói";
+"News_Tap_To_Retry" = "Chạm để thử lại.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "Tải về";
@@ -236,14 +239,14 @@
 "View_Depiction" = "Xem mô tả";
 
 "Copy_ID" = "Sao chép ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "Chính sách quyền riêng tư của Canister";
+"Download_Analytics" = "Thống kê lượt tải xuống";
+"Provided_Canister" = "Được cung cấp bởi Canister";
+"Data_Collected" = "Dữ liệu thu thập được dùng để cập nhật trang nổi bật và các nguồn đề xuất khác nhau.";
+"Change_Later" = "Bạn luôn có thể thay đổi lựa chọn của mình sau này.";
+"Whats_Collected" = "Dữ liệu được thu thập";
+"Non_Identifying" = "Chỉ thu thập thông tin về gói và thông tin thiết bị không thể dùng để nhận dạng bạn.";
+"Privacy_Policy" = "Chính sách quyền riêng tư";
 
 "Package_Copy_Download_URL_Action" = "Sao chép liên kết";
 "Package_Copy_Download_URL_Success" = "Đã sao chép liên kết tải xuống.";

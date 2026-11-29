@@ -679,6 +679,7 @@ final class RepoManager {
 
         let dpkgArchitectures = DpkgWrapper.architecture
         let updateGroup = DispatchGroup()
+        let firstSeenAt = Date()
 
         var backgroundIdentifier: UIBackgroundTaskIdentifier?
         backgroundIdentifier = UIApplication.shared.beginBackgroundTask {
@@ -1035,9 +1036,6 @@ final class RepoManager {
                                         case .failure(let error):
                                             throw error
                                         }
-                                        if let hash = hash {
-                                            self.ignorePackage(repo: repo.repoURL, type: succeededExtension, hash: hash, hashtype: hashToSave)
-                                        }
                                         return
                                     }
                                     #endif
@@ -1049,9 +1047,6 @@ final class RepoManager {
                                             packagesFile.url = url
                                         case .failure(let error):
                                             throw error
-                                        }
-                                        if let hash = hash {
-                                            self.ignorePackage(repo: repo.repoURL, type: succeededExtension, hash: hash, hashtype: hashToSave)
                                         }
                                         return
                                     }
@@ -1072,9 +1067,6 @@ final class RepoManager {
                                             throw error
                                         }
                                     }
-                                    if let hash = hash {
-                                        self.ignorePackage(repo: repo.repoURL, type: succeededExtension, hash: hash, hashtype: hashToSave)
-                                    }
                                 } catch {
                                     log("Could not decompress packages from \(repo.repoURL) (\(succeededExtension)): \(error.localizedDescription)", type: .error)
                                     isPackagesFileValid = false
@@ -1084,31 +1076,35 @@ final class RepoManager {
                         loadPackageData()
 
                         if !skipPackages {
-                            if !releaseFileContainsHashes || (releaseFileContainsHashes && isPackagesFileValid) {
-                                let packageDict = repo.allNewestPackages
-                                repo.packageDict = PackageListManager.readPackages(repoContext: repo, packagesFile: packagesFile.url)
-                                let databaseChanges = Array(repo.allNewestPackages.values).filter { package -> Bool in
-                                    if let tmp = packageDict[package.package] {
-                                        if tmp.version == package.version {
-                                            return false
-                                        }
-                                    }
-                                    return true
+                            if isPackagesFileValid {
+                                let previousPackages = repo.allNewestPackages
+                                let index = Repo.PackageIndex(PackageListManager.readPackages(repoContext: repo, packagesFile: packagesFile.url))
+                                let databaseChanges = index.allNewest.values.filter { package in
+                                    previousPackages[package.package]?.version != package.version
                                 }
-                                DatabaseManager.shared.addToSaveQueue(packages: databaseChanges)
-                                self.update(repo)
-                            } else {
+                                do {
+                                    try DatabaseManager.shared.recordChanges(databaseChanges, firstSeenAt: firstSeenAt) {
+                                        try replacePackageIndex(from: packagesFile.url, to: packagesFileDst)
+                                    }
+                                    repo.packageIndex = index
+                                    if let hash {
+                                        self.ignorePackage(repo: repo.repoURL, type: succeededExtension, hash: hash, hashtype: hashToSave)
+                                    }
+                                    self.update(repo)
+                                    markRepoUpdated()
+                                } catch {
+                                    log("Could not replace packages for \(repo.repoURL): \(error.localizedDescription)", type: .error)
+                                    try? FileManager.default.removeItem(at: packagesFile.url.aptUrl)
+                                    try? FileManager.default.removeItem(at: releaseFile.url.aptUrl)
+                                    releaseGPGFileURL.map { try? FileManager.default.removeItem(at: $0) }
+                                    continue
+                                }
+                            } else if releaseFileContainsHashes {
                                 repo.packageDict = [:]
                                 self.update(repo)
+                                deleteFileAsRoot(packagesFileDst)
+                                markRepoUpdated()
                             }
-                            markRepoUpdated()
-                        }
-                        if !releaseFileContainsHashes || (releaseFileContainsHashes && isPackagesFileValid) {
-                            if !skipPackages {
-                                moveFileAsRoot(from: packagesFile.url, to: packagesFileDst)
-                            }
-                        } else if releaseFileContainsHashes && !isPackagesFileValid {
-                            deleteFileAsRoot(packagesFileDst)
                         }
                         try? FileManager.default.removeItem(at: packagesFile.url.aptUrl)
                     }
@@ -1182,9 +1178,13 @@ final class RepoManager {
             #endif
             self.postProgressNotification(nil)
             
-            if updatedRepoCount > 0 {
-                DownloadManager.aptQueue.async {
-                    DatabaseManager.shared.saveQueue()
+            DownloadManager.aptQueue.async {
+                DatabaseManager.shared.saveQueue { committed in
+                    if updatedRepoCount > 0 || committed {
+                        NotificationCenter.default.post(name: NewsViewController.reloadNotification, object: nil)
+                    }
+                }
+                if updatedRepoCount > 0 {
                     DownloadManager.shared.repoRefresh()
                     DependencyResolverAccelerator.shared.preflightInstalled()
                     CanisterResolver.shared.queueCache()
@@ -1197,7 +1197,6 @@ final class RepoManager {
             DispatchQueue.main.async {
                 if updatedRepoCount > 0 {
                     NotificationCenter.default.post(name: PackageListManager.reloadNotification, object: nil)
-                    NotificationCenter.default.post(name: NewsViewController.reloadNotification, object: nil)
                 }
                 completion(errorsFound, NSAttributedString(attributedString: errorOutput))
             }

@@ -989,6 +989,9 @@
 		FBD910D024E06ABE00767541 /* SettingsColorTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBD910CE24E0699000767541 /* SettingsColorTableViewCell.swift */; };
 		FBDE129B24A91A2800138A7E /* PaymentAuthenticator.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBDE129A24A91A2800138A7E /* PaymentAuthenticator.swift */; };
 		FBDE129C24A91ADC00138A7E /* PaymentAuthenticator.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBDE129A24A91A2800138A7E /* PaymentAuthenticator.swift */; };
+		C8F3A1012B29000100000002 /* NetworkStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8F3A1012B29000100000001 /* NetworkStorage.swift */; };
+		C8F3A1012B29000100000003 /* NetworkStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8F3A1012B29000100000001 /* NetworkStorage.swift */; };
+		C8F3A1012B29000100000004 /* NetworkStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8F3A1012B29000100000001 /* NetworkStorage.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1645,6 +1648,7 @@
 		FBBD0037240C31B3008E11B2 /* NewsArticlesViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NewsArticlesViewController.swift; sourceTree = "<group>"; };
 		FBD910CE24E0699000767541 /* SettingsColorTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsColorTableViewCell.swift; sourceTree = "<group>"; };
 		FBDE129A24A91A2800138A7E /* PaymentAuthenticator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentAuthenticator.swift; sourceTree = "<group>"; };
+		C8F3A1012B29000100000001 /* NetworkStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sileo/Backend/NetworkStorage.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -2648,6 +2652,7 @@
 			isa = PBXGroup;
 			children = (
 				F183CFAF2318D1FF00D3AF3B /* AppDelegate.swift */,
+				C8F3A1012B29000100000001 /* NetworkStorage.swift */,
 				C8F3A1012709060A000001 /* SceneDelegate.swift */,
 				F1B99EE720DB671B00374C27 /* Backend */,
 				F1B3960420E5AFCE00AF3D04 /* Contrib */,
@@ -3989,6 +3994,7 @@
 			files = (
 				E128181E26BBFAA500D2553B /* APTWrapper.swift in Sources */,
 				E128181F26BBFAA500D2553B /* AppDelegate.swift in Sources */,
+				C8F3A1012B29000100000003 /* NetworkStorage.swift in Sources */,
 				C8F3A1012709060A000004 /* SceneDelegate.swift in Sources */,
 				E128182026BBFAA500D2553B /* SileoSeparatorView.swift in Sources */,
 				E128182126BBFAA500D2553B /* DepictionButton.swift in Sources */,
@@ -4204,6 +4210,7 @@
 				F1DD3CD023132D1F00D86A52 /* APTWrapper.swift in Sources */,
 				E1D44BB92665093A00A12A77 /* SileoTableView.swift in Sources */,
 				F183CFB12318D1FF00D3AF3B /* AppDelegate.swift in Sources */,
+				C8F3A1012B29000100000004 /* NetworkStorage.swift in Sources */,
 				C8F3A1012709060A000003 /* SceneDelegate.swift in Sources */,
 				F1C85B4E2325835D0064D3A2 /* SileoSeparatorView.swift in Sources */,
 				E15A954D26B99408000DB10E /* LanguageSelectionCell.swift in Sources */,
@@ -4387,6 +4394,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C8F3A1012B29000100000002 /* NetworkStorage.swift in Sources */,
 				F1DD3CCD231118A500D86A52 /* APTWrapper.swift in Sources */,
 				F183CFB02318D1FF00D3AF3B /* AppDelegate.swift in Sources */,
 				C8F3A1012709060A000002 /* SceneDelegate.swift in Sources */,
@@ -4881,7 +4889,7 @@
 					"$(PROJECT_DIR)/Deps/libzstd",
 					"$(PROJECT_DIR)/Deps/liblz4",
 				);
-				MARKETING_VERSION = 2.8.0;
+				MARKETING_VERSION = 2.8.2;
 				OTHER_CFLAGS = "$(inherited)";
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = org.coolstar.SileoStore;
@@ -4933,7 +4941,7 @@
 					"$(PROJECT_DIR)/Deps/libzstd",
 					"$(PROJECT_DIR)/Deps/liblz4",
 				);
-				MARKETING_VERSION = 2.8.0;
+				MARKETING_VERSION = 2.8.2;
 				OTHER_CFLAGS = "$(inherited)";
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = org.coolstar.SileoStore;
@@ -4984,7 +4992,7 @@
 					"$(PROJECT_DIR)/Deps/libzstd",
 					"$(PROJECT_DIR)/Deps/liblz4",
 				);
-				MARKETING_VERSION = 2.8.0;
+				MARKETING_VERSION = 2.8.2;
 				OTHER_CFLAGS = "$(inherited)";
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = sileostore;
@@ -5168,7 +5176,7 @@
 					"$(PROJECT_DIR)/Deps/libzstd",
 					"$(PROJECT_DIR)/Deps/liblz4",
 				);
-				MARKETING_VERSION = 2.8.0;
+				MARKETING_VERSION = 2.8.2;
 				OTHER_CFLAGS = "$(inherited)";
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = com.amywhile.sileo;
@@ -5222,7 +5230,7 @@
 					"$(PROJECT_DIR)/Deps/liblz4",
 				);
 				LLVM_LTO = YES;
-				MARKETING_VERSION = 2.8.0;
+				MARKETING_VERSION = 2.8.2;
 				OTHER_CFLAGS = (
 					"-flto",
 					"$(inherited)",
@@ -5387,7 +5395,7 @@
 					"$(PROJECT_DIR)/Deps/liblzma",
 					"$(PROJECT_DIR)/Deps/liblz4",
 				);
-				MARKETING_VERSION = 2.8.0;
+				MARKETING_VERSION = 2.8.2;
 				OTHER_CFLAGS = (
 					"-flto",
 					"$(inherited)",
@@ -5440,7 +5448,7 @@
 					"$(PROJECT_DIR)/Deps/liblz4",
 				);
 				LLVM_LTO = YES;
-				MARKETING_VERSION = 2.8.0;
+				MARKETING_VERSION = 2.8.2;
 				OTHER_CFLAGS = (
 					"-flto",
 					"$(inherited)",
@@ -5614,7 +5622,7 @@
 					"$(PROJECT_DIR)/Deps/libzstd",
 					"$(PROJECT_DIR)/Deps/liblz4",
 				);
-				MARKETING_VERSION = 2.8.0;
+				MARKETING_VERSION = 2.8.2;
 				OTHER_CFLAGS = "$(inherited)";
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = com.amywhile.sileo;
@@ -5676,7 +5684,7 @@
 					"$(PROJECT_DIR)/Deps/libzstd",
 					"$(PROJECT_DIR)/Deps/liblz4",
 				);
-				MARKETING_VERSION = 2.8.0;
+				MARKETING_VERSION = 2.8.2;
 				OTHER_CFLAGS = "$(inherited)";
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = com.amywhile.sileo;

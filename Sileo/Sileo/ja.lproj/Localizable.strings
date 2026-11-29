@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "ダウンロードをキャンセル";
 
 "Package_Upgrade_Action" = "アップデート";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "再インストール";
 "Package_Uninstall_Action" = "アンインストール";
 "Package_Modify_Action" = "変更";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "新しいパッケージはありません";
 "News_Check_Later" = "インデックスが作成された新しいパッケージはまだありません。一定時間が経過し、リポジトリが更新されるとパッケージがここに表示されます。";
+"News_Load_Failed" = "パッケージの履歴を読み込めませんでした";
+"News_Tap_To_Retry" = "タップして再試行してください。";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "インストール";
@@ -236,14 +239,14 @@
 "View_Depiction" = "詳細を見る";
 
 "Copy_ID" = "Copy ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "Canisterのプライバシーポリシー";
+"Download_Analytics" = "ダウンロード統計";
+"Provided_Canister" = "Canisterが提供";
+"Data_Collected" = "収集されたデータは、おすすめページや各種おすすめ情報源の更新に使用されます。";
+"Change_Later" = "選択は後からいつでも変更できます。";
+"Whats_Collected" = "収集する情報";
+"Non_Identifying" = "収集されるのは、パッケージ情報と個人を特定できないデバイス情報のみです。";
+"Privacy_Policy" = "プライバシーポリシー";
 
 "Package_Copy_Download_URL_Action" = "リンクをコピー";
 "Package_Copy_Download_URL_Success" = "ダウンロード URL をコピーしました。";

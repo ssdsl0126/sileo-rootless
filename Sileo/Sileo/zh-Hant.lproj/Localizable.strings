@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "取消下載";
 
 "Package_Upgrade_Action" = "更新";
+"Package_Downgrade_Action" = "降級";
 "Package_Reinstall_Action" = "重新安裝";
 "Package_Uninstall_Action" = "移除";
 "Package_Modify_Action" = "修改";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "沒有新套件";
 "News_Check_Later" = "還沒有新套件被索引。 等數個小時後再回來，隨著來源更新，你應該會看到這裏開始出現套件。";
+"News_Load_Failed" = "無法讀取套件歷史記錄";
+"News_Tap_To_Retry" = "點一下重試。";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "安裝";
@@ -236,14 +239,14 @@
 "View_Depiction" = "查看敘述";
 
 "Copy_ID" = "拷貝 ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "Canister 隱私權政策";
+"Download_Analytics" = "下載統計";
+"Provided_Canister" = "由 Canister 提供";
+"Data_Collected" = "收集的資料用於更新精選頁面和各類推薦來源。";
+"Change_Later" = "你可以隨時變更選擇。";
+"Whats_Collected" = "收集哪些資訊";
+"Non_Identifying" = "僅收集套件資訊和無法用於識別你身分的裝置資訊。";
+"Privacy_Policy" = "隱私權政策";
 
 "Package_Copy_Download_URL_Action" = "複製連結";
 "Package_Copy_Download_URL_Success" = "已複製下載連結。";

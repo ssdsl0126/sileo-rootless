@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "Cancel Downloads";
 
 "Package_Upgrade_Action" = "업그레이드";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "재설치";
 "Package_Uninstall_Action" = "삭제";
 "Package_Modify_Action" = "편집";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "No New Packages";
 "News_Check_Later" = "There are no new packages indexed yet. Come back in a few hours and you should see packages start showing up here as repos get updated.";
+"News_Load_Failed" = "패키지 기록을 불러올 수 없습니다";
+"News_Tap_To_Retry" = "탭하여 다시 시도하세요.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "설치";
@@ -236,14 +239,14 @@
 "View_Depiction" = "설명 보기";
 
 "Copy_ID" = "Copy ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "Canister 개인정보 처리방침";
+"Download_Analytics" = "다운로드 통계";
+"Provided_Canister" = "Canister 제공";
+"Data_Collected" = "수집된 데이터는 추천 페이지와 다양한 추천 소스를 업데이트하는 데 사용됩니다.";
+"Change_Later" = "선택 사항은 나중에 언제든지 변경할 수 있습니다.";
+"Whats_Collected" = "수집되는 정보";
+"Non_Identifying" = "패키지 정보와 개인을 식별할 수 없는 기기 정보만 수집됩니다.";
+"Privacy_Policy" = "개인정보 처리방침";
 
 "Package_Copy_Download_URL_Action" = "링크 복사";
 "Package_Copy_Download_URL_Success" = "다운로드 링크가 복사되었습니다.";

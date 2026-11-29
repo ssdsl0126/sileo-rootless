@@ -22,8 +22,8 @@ class DatabaseManager {
     static let shared = DatabaseManager()
     
     private let database: Connection
-    
-    private var packages = ContiguousArray<Package>()
+    private let pendingRefreshDirectory: URL
+    private let refreshLock = NSLock()
     private let stateLock = NSLock()
     private var isPaused = false
     private let databaseQueue = DispatchQueue(label: "org.coolstar.SileoStore.package-database", qos: .userInitiated)
@@ -40,6 +40,7 @@ class DatabaseManager {
                                                  attributes: [
                                                     FileAttributeKey.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication
                                                  ])
+        pendingRefreshDirectory = sileoURL.appendingPathComponent("PendingRefresh", isDirectory: true)
         let databaseURL = sileoURL.appendingPathComponent("sileo.sqlite3")
         
         guard let database = try? Connection(databaseURL.path) else {
@@ -70,10 +71,49 @@ class DatabaseManager {
         Set(packages.map { ["package": $0.package, "version": $0.version] })
     }
     
-    public func addToSaveQueue(packages: [Package]) {
-        stateLock.withLock {
-            self.packages += packages
+    func recordChanges(_ packages: [Package], firstSeenAt: Date, publishIndex: () throws -> Void) throws {
+        guard !packages.isEmpty else {
+            try publishIndex()
+            return
         }
+        let stubs = packages.map { package -> PackageStub in
+            var stub = PackageStub(from: package)
+            stub.firstSeenDate = firstSeenAt
+            return stub
+        }
+        let data = try JSONEncoder().encode(stubs)
+        let timestamp = Int64(firstSeenAt.timeIntervalSince1970 * 1_000_000)
+        let file = pendingRefreshDirectory.appendingPathComponent("\(timestamp)-\(UUID().uuidString).json")
+        try refreshLock.withLock {
+            // 必须先保留待入库记录，才能替换软件包索引。
+            try FileManager.default.createDirectory(at: pendingRefreshDirectory, withIntermediateDirectories: true)
+            try data.write(to: file, options: .atomic)
+            do {
+                try publishIndex()
+            } catch {
+                try? FileManager.default.removeItem(at: file)
+                throw error
+            }
+        }
+    }
+
+    @discardableResult
+    private func commitPendingRefreshes() throws -> Bool {
+        let files = try refreshLock.withLock { () throws -> [URL] in
+            guard FileManager.default.fileExists(atPath: pendingRefreshDirectory.path) else { return [] }
+            return try FileManager.default.contentsOfDirectory(at: pendingRefreshDirectory,
+                                                               includingPropertiesForKeys: nil,
+                                                               options: .skipsHiddenFiles)
+                .filter { $0.pathExtension == "json" }
+                .sorted { $0.lastPathComponent < $1.lastPathComponent }
+        }
+        for file in files {
+            let stubs = try JSONDecoder().decode([PackageStub].self, from: Data(contentsOf: file))
+            try insertStubs(stubs)
+            // 提交后才清理待处理记录，重复导入也会按主键去重。
+            try FileManager.default.removeItem(at: file)
+        }
+        return !files.isEmpty
     }
 
     func pauseForSuspension() {
@@ -111,17 +151,11 @@ class DatabaseManager {
         }
     }
     
-    public func saveQueue() {
+    public func saveQueue(onCommit: @escaping (Bool) -> Void) {
         databaseQueue.sync {
-            let batch = stateLock.withLock {
-                let batch = packages
-                packages.removeAll()
-                return batch
-            }
-            guard !batch.isEmpty else { return }
-            let timestamp = Int64(Date().timeIntervalSince1970)
             enqueueWrite { [unowned self] in
-                try self.insertStubs(batch.lazy.map { PackageStub(from: $0) }, firstSeenAt: timestamp)
+                let committed = try self.commitPendingRefreshes()
+                DispatchQueue.main.async { onCommit(committed) }
             }
         }
     }
@@ -135,8 +169,7 @@ class DatabaseManager {
         }
     }
 
-    private func insertStubs<Stubs: Sequence>(_ stubs: Stubs, firstSeenAt timestamp: Int64? = nil) throws
-    where Stubs.Element == PackageStub {
+    private func insertStubs(_ stubs: [PackageStub]) throws {
         let guid = Expression<String>("guid")
         let package = Expression<String>("package")
         let version = Expression<String>("version")
@@ -152,7 +185,7 @@ class DatabaseManager {
                     guid <- "\(stub.package)-\(stub.version)",
                     package <- stub.package,
                     version <- stub.version,
-                    firstSeen <- (timestamp ?? Int64(stub.firstSeenDate.timeIntervalSince1970)),
+                    firstSeen <- Int64(stub.firstSeenDate.timeIntervalSince1970),
                     userRead <- stub.userReadDate ?? 0,
                     repoURL <- stub.repoURL
                 ))
@@ -160,8 +193,8 @@ class DatabaseManager {
         }
     }
     
-    func packageStubs() -> [PackageStub]? {
-        databaseQueue.sync {
+    func packageStubs() throws -> [PackageStub]? {
+        try databaseQueue.sync {
             guard !databaseIsPaused else { return nil }
             let package = Expression<String>("package")
             let version = Expression<String>("version")
@@ -172,6 +205,8 @@ class DatabaseManager {
 
             var stubs: [PackageStub] = []
             do {
+                // 冷启动时补写中断的刷新，避免依赖下一次软件源版本变化。
+                try commitPendingRefreshes()
                 // 一次读取完整快照，SQLite 中断时让可抛错的迭代器退出并释放游标。
                 let rows = try database.prepareRowIterator(query)
                 while !databaseIsPaused, let row = try rows.failableNext() {
@@ -184,6 +219,7 @@ class DatabaseManager {
                 }
             } catch {
                 if databaseIsPaused { return nil }
+                throw error
             }
             return databaseIsPaused ? nil : stubs
         }
@@ -205,6 +241,7 @@ class DatabaseManager {
         let file = RepoManager.shared.cacheFile(named: "Packages", for: repo).lastPathComponent
         databaseQueue.sync {
             enqueueWrite { [unowned self] in
+                try self.commitPendingRefreshes()
                 let repoURL = Expression<String>("repoURL")
                 let rows = Table("Packages").filter(repoURL == file)
                 try self.database.run(rows.delete())

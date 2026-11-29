@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "Cancel Downloads";
 
 "Package_Upgrade_Action" = "Upgrade";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Reinstall";
 "Package_Uninstall_Action" = "Uninstall";
 "Package_Modify_Action" = "Modify";
@@ -76,6 +77,8 @@
 
 "No_New_Packages" = "No New Packages";
 "News_Check_Later" = "There are no new packages indexed yet. Come back in a few hours and you should see packages start showing up here as repos get updated.";
+"News_Load_Failed" = "Could Not Load Package History";
+"News_Tap_To_Retry" = "Tap to retry.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "Install";

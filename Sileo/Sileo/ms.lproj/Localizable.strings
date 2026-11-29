@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "Batal Muat Turun";
 
 "Package_Upgrade_Action" = "Kemas Kini";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Pasang Semula";
 "Package_Uninstall_Action" = "Nyahpasang";
 "Package_Modify_Action" = "Ubah Suai";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "Tiada Pakej Baharu";
 "News_Check_Later" = "There are no new packages indexed yet. Come back in a few hours and you should see packages start showing up here as repos get updated.";
+"News_Load_Failed" = "Sejarah pakej tidak dapat dimuatkan";
+"News_Tap_To_Retry" = "Ketik untuk cuba lagi.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "Pasang";
@@ -236,14 +239,14 @@
 "View_Depiction" = "Lihat Penggambaran";
 
 "Copy_ID" = "Salin ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "Dasar Privasi Canister";
+"Download_Analytics" = "Statistik Muat Turun";
+"Provided_Canister" = "Disediakan oleh Canister";
+"Data_Collected" = "Data yang dikumpulkan digunakan untuk mengemas kini halaman kandungan yang diketengahkan dan pelbagai sumber cadangan.";
+"Change_Later" = "Anda boleh menukar pilihan anda pada bila-bila masa kemudian.";
+"Whats_Collected" = "Data yang Dikumpulkan";
+"Non_Identifying" = "Hanya maklumat pakej dan maklumat peranti yang tidak mengenal pasti identiti anda dikumpulkan.";
+"Privacy_Policy" = "Dasar Privasi";
 
 "Package_Copy_Download_URL_Action" = "Salin pautan";
 "Package_Copy_Download_URL_Success" = "URL muat turun disalin.";

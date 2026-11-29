@@ -64,41 +64,52 @@ final class Repo: Equatable {
     var releaseGPGProgress = CGFloat(0)
     var packagesProgress = CGFloat(0)
 
-    var allNewestPackages = [String: Package]()
-    var preferredNewestPackages = [String: Package]()
-    
-    var packageDict: [String?: [String: [String: Package]]] = [:] {
-        didSet {
-            var allNewestPackages = [String: Package]()
-            var preferredNewestPackages = [String: Package]()
-            
-            for (_, idDict) in packageDict {
-                for (identifier, versionPackages) in idDict {
-                    for (_, package) in versionPackages {
-                        if let old = preferredNewestPackages[identifier] {
+    struct PackageIndex {
+        let packages: [String?: [String: [String: Package]]]
+        let allNewest: [String: Package]
+        let preferredNewest: [String: Package]
+
+        init(_ packages: [String?: [String: [String: Package]]]) {
+            var allNewest = [String: Package]()
+            var preferredNewest = [String: Package]()
+            for (_, idDict) in packages {
+                for (identifier, versions) in idDict {
+                    for (_, package) in versions {
+                        if let old = preferredNewest[identifier] {
                             if preferredPackage(old: old, new: package) {
-                                preferredNewestPackages[identifier] = package
+                                preferredNewest[identifier] = package
                             }
                         } else {
-                            preferredNewestPackages[identifier] = package
+                            preferredNewest[identifier] = package
                         }
-                        
-                        if let old = allNewestPackages[identifier] {
+                        if let old = allNewest[identifier] {
                             if DpkgWrapper.isVersion(package.version, greaterThan: old.version) {
-                                allNewestPackages[identifier] = package
+                                allNewest[identifier] = package
                             }
                         } else {
-                            allNewestPackages[identifier] = package
+                            allNewest[identifier] = package
                         }
                     }
                 }
             }
-            
-            self.allNewestPackages = allNewestPackages
-            self.preferredNewestPackages = preferredNewestPackages
+            self.packages = packages
+            self.allNewest = allNewest
+            self.preferredNewest = preferredNewest
+        }
+    }
+
+    var packageIndex = PackageIndex([:]) {
+        didSet {
             reloadInstalled()
             packagesProvides = Array(preferredNewestPackages.values).filter { $0.rawControl["provides"] != nil }
         }
+    }
+    var allNewestPackages: [String: Package] { packageIndex.allNewest }
+    var preferredNewestPackages: [String: Package] { packageIndex.preferredNewest }
+
+    var packageDict: [String?: [String: [String: Package]]] {
+        get { packageIndex.packages }
+        set { packageIndex = PackageIndex(newValue) }
     }
     var packageArray: [Package] {
         Array(preferredNewestPackages.values)

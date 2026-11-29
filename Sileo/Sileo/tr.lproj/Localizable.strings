@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "İndirmeleri İptal Et";
 
 "Package_Upgrade_Action" = "Güncelle";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Yeniden Kur";
 "Package_Uninstall_Action" = "Kaldır";
 "Package_Modify_Action" = "Düzenle";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "Yeni Paket Yok";
 "News_Check_Later" = "Henüz dizine eklenmiş yeni paket yok. Birkaç saat sonra tekrar gelin ve kaynaklar güncellendikçe paketler burada görünmeye başlayacaktır.";
+"News_Load_Failed" = "Paket geçmişi yüklenemedi";
+"News_Tap_To_Retry" = "Tekrar denemek için dokunun.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "Kur";
@@ -236,14 +239,14 @@
 "View_Depiction" = "Açıklamaları Göster";
 
 "Copy_ID" = "ID'yi Kopyala";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "Canister Gizlilik Politikası";
+"Download_Analytics" = "İndirme İstatistikleri";
+"Provided_Canister" = "Canister tarafından sağlanmaktadır";
+"Data_Collected" = "Toplanan veriler, öne çıkanlar sayfasını ve çeşitli öneri kaynaklarını güncellemek için kullanılır.";
+"Change_Later" = "Seçiminizi daha sonra istediğiniz zaman değiştirebilirsiniz.";
+"Whats_Collected" = "Hangi Veriler Toplanır";
+"Non_Identifying" = "Yalnızca paket bilgileri ve kimliğinizi belirlemeye olanak tanımayan cihaz bilgileri toplanır.";
+"Privacy_Policy" = "Gizlilik Politikası";
 
 "Package_Copy_Download_URL_Action" = "Bağlantıyı Kopyala";
 "Package_Copy_Download_URL_Success" = "İndirme bağlantısı kopyalandı.";

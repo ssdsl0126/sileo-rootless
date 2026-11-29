@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "Cancelar Descargas";
 
 "Package_Upgrade_Action" = "Actualizar";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Reinstalar";
 "Package_Uninstall_Action" = "Desinstalar";
 "Package_Modify_Action" = "Modificar";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "No hay paquetes nuevos";
 "News_Check_Later" = "No hay nuevos paquetes indexados todavía. Vuelve en unas horas y deberías ver paquetes aquí en medida que tus repositorios se vayan actualizando.";
+"News_Load_Failed" = "No se pudo cargar el historial de paquetes";
+"News_Tap_To_Retry" = "Toca para volver a intentarlo.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "Instalar";
@@ -236,14 +239,14 @@
 "View_Depiction" = "Ver descripción";
 
 "Copy_ID" = "Copy ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "Política de privacidad de Canister";
+"Download_Analytics" = "Estadísticas de descargas";
+"Provided_Canister" = "Proporcionado por Canister";
+"Data_Collected" = "Los datos recopilados se utilizan para actualizar la página de destacados y diversas fuentes de recomendaciones.";
+"Change_Later" = "Siempre puedes cambiar tu elección más adelante.";
+"Whats_Collected" = "Qué datos se recopilan";
+"Non_Identifying" = "Solo se recopilan datos de los paquetes e información del dispositivo que no permite identificarte.";
+"Privacy_Policy" = "Política de privacidad";
 
 "Package_Copy_Download_URL_Action" = "Copiar enlace";
 "Package_Copy_Download_URL_Success" = "URL de descarga copiada.";

@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "Cancel·la la baixada";
 
 "Package_Upgrade_Action" = "Actualitzar";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "Reinstal·lar";
 "Package_Uninstall_Action" = "Desinstal·lar";
 "Package_Modify_Action" = "Modificar";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "No hi ha paquets nous";
 "News_Check_Later" = "Encara no hi ha paquets nous indexats. Torna d'aquí a unes hores i hauríeu de veure que els paquets comencen a aparèixer aquí a mesura que s'actualitzen els repositoris.";
+"News_Load_Failed" = "No s’ha pogut carregar l’historial de paquets";
+"News_Tap_To_Retry" = "Toca per tornar-ho a provar.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "Instal·lar";
@@ -237,14 +240,14 @@
 "View_Depiction" = "Veure representació";
 
 "Copy_ID" = "còpia l'identificador";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "Política de privadesa de Canister";
+"Download_Analytics" = "Estadístiques de descàrregues";
+"Provided_Canister" = "Proporcionat per Canister";
+"Data_Collected" = "Les dades recollides s’utilitzen per actualitzar la pàgina de contingut destacat i diverses fonts de recomanacions.";
+"Change_Later" = "Sempre pots canviar la teva elecció més endavant.";
+"Whats_Collected" = "Quines dades es recullen";
+"Non_Identifying" = "Només es recullen dades dels paquets i informació del dispositiu que no permet identificar-te.";
+"Privacy_Policy" = "Política de privadesa";
 
 "Package_Copy_Download_URL_Action" = "Copia l’enllaç";
 "Package_Copy_Download_URL_Success" = "S’ha copiat l’URL de baixada.";

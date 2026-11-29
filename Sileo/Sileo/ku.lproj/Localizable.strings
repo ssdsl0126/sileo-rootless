@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "پاشگەزبوونەوە لە دابەزاندن";
 
 "Package_Upgrade_Action" = "نوێکردنەوە";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "دووبارە دامەزراندنەوە";
 "Package_Uninstall_Action" = "سڕینەوە";
 "Package_Modify_Action" = "دەستکاری بکە";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "هیچ پاکێجێکی نوێ نییە";
 "News_Check_Later" = "هێشتا هیچ پاکێجێکی نوێ ئیندێکس نەکراوە. چەند کاتژمێرێکی تر وەرەوە و پێویستە ببینیت پاکێجەکان لێرە دەست دەکەن بە دەرکەوتن لەگەڵ نوێکردنەوەی کۆگاکان.";
+"News_Load_Failed" = "مێژووی پاکێجەکان بار نەکرا";
+"News_Tap_To_Retry" = "بۆ هەوڵدانەوە دەست لێ بدە.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "دامەزراندن";
@@ -236,14 +239,14 @@
 "View_Depiction" = "بینینی وەسف";
 
 "Copy_ID" = "لەبەرگرتنەوەی ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "سیاسەتی تایبەتمەندیی Canister";
+"Download_Analytics" = "ئاماری داگرتن";
+"Provided_Canister" = "لە لایەن Canister ـەوە دابین کراوە";
+"Data_Collected" = "داتا کۆکراوەکان بۆ نوێکردنەوەی پەڕەی ناوەڕۆکی هەڵبژێردراو و سەرچاوە جۆراوجۆرەکانی پێشنیار بەکاردێن.";
+"Change_Later" = "هەمیشە دەتوانیت دواتر هەڵبژاردنەکەت بگۆڕیت.";
+"Whats_Collected" = "چی کۆدەکرێتەوە";
+"Non_Identifying" = "تەنها زانیاریی پاکێجەکان و ئەو زانیارییانەی ئامێر کۆدەکرێنەوە کە ناسنامەکەت ئاشکرا ناکەن.";
+"Privacy_Policy" = "سیاسەتی تایبەتمەندی";
 
 "Package_Copy_Download_URL_Action" = "لەبەرگرتنەوەی بەستەر";
 "Package_Copy_Download_URL_Success" = "بەستەری دابەزاندن لەبەرگیرایەوە.";

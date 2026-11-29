@@ -51,6 +51,7 @@
 "Queue_Cancel_Downloads" = "בטל הורדות";
 
 "Package_Upgrade_Action" = "שדרג";
+"Package_Downgrade_Action" = "Downgrade";
 "Package_Reinstall_Action" = "התקן מחדש";
 "Package_Uninstall_Action" = "הסרה";
 "Package_Modify_Action" = "שנה";
@@ -70,6 +71,8 @@
 
 "No_New_Packages" = "אין חבילות חדשות";
 "News_Check_Later" = "אין עדיין חבילות המוגדרות כחדשות. חזור/חזרי שוב בעוד כמה שעות ותוכל/י לראות שחבילות מתחילות להופיע כאן ככל שהמקורות מתעדכנים.";
+"News_Load_Failed" = "לא ניתן לטעון את היסטוריית החבילות";
+"News_Tap_To_Retry" = "יש להקיש כדי לנסות שוב.";
 
 // Headings for sections in the queue/status popup.
 "Queued_Install_Heading" = "התקן";
@@ -236,14 +239,14 @@
 "View_Depiction" = "הצג תיאור";
 
 "Copy_ID" = "Copy ID";
-"Canister_Policy" = "Canister Privacy Policy";
-"Download_Analytics" = "Download Analytics";
-"Provided_Canister" = "Provided by Canister";
-"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
-"Change_Later" = "You can always change your choice later.";
-"Whats_Collected" = "What's Collected";
-"Non_Identifying" = "Only package and non-identifying device information is collected.";
-"Privacy_Policy" = "Privacy Policy";
+"Canister_Policy" = "מדיניות הפרטיות של Canister";
+"Download_Analytics" = "סטטיסטיקת הורדות";
+"Provided_Canister" = "מסופק על ידי Canister";
+"Data_Collected" = "הנתונים שנאספים משמשים לעדכון עמוד המומלצים ומקורות המלצה שונים.";
+"Change_Later" = "תמיד ניתן לשנות את הבחירה בהמשך.";
+"Whats_Collected" = "אילו נתונים נאספים";
+"Non_Identifying" = "נאספים רק פרטים על חבילות ומידע על המכשיר שאינו מאפשר לזהות אותך.";
+"Privacy_Policy" = "מדיניות פרטיות";
 
 "Package_Copy_Download_URL_Action" = "העתק קישור";
 "Package_Copy_Download_URL_Success" = "קישור ההורדה הועתק.";

@@ -222,8 +222,11 @@ class PackageQueueButton: PackageButton {
                             downloadManager.reloadData(recheckPackages: true)
                         }
                         actionItems.append(action)
-                    } else if actionPackage.version == installedPackage.version {
-                        let action = CSActionItem(title: String(localizationKey: "Package_Reinstall_Action"),
+                    } else {
+                        // 低版本也通过安装队列覆盖安装，保留导入的 deb 和目标版本。
+                        let actionKey = DpkgWrapper.isVersion(installedPackage.version, greaterThan: actionPackage.version)
+                            ? "Package_Downgrade_Action" : "Package_Reinstall_Action"
+                        let action = CSActionItem(title: String(localizationKey: actionKey),
                                                   image: UIImage(systemNameOrNil: "arrow.clockwise.circle"),
                                                   style: .default) {
                             if queueFound != .none {
@@ -328,8 +331,10 @@ class PackageQueueButton: PackageButton {
                             downloadManager.reloadData(recheckPackages: true)
                         }
                         downloadPopup.addAction(upgradeAction)
-                    } else if actionPackage.version == installedPackage.version {
-                        let reinstallAction = UIAlertAction(title: String(localizationKey: "Package_Reinstall_Action"),
+                    } else {
+                        let actionKey = DpkgWrapper.isVersion(installedPackage.version, greaterThan: actionPackage.version)
+                            ? "Package_Downgrade_Action" : "Package_Reinstall_Action"
+                        let reinstallAction = UIAlertAction(title: String(localizationKey: actionKey),
                                                             style: .default) { _ in
                             downloadManager.add(package: actionPackage, queue: .installations)
                             downloadManager.reloadData(recheckPackages: true)

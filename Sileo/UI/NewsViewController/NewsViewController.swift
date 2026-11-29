@@ -26,6 +26,7 @@ class NewsViewController: SileoViewController, UICollectionViewDataSource, UICol
     private var sections = [Int64: [Package]]()
     private var timestamps = [Int64]()
     private var reloadOnForeground = false
+    private var didFailToLoad = false
     private var lastCollectionLayoutMetrics: (width: CGFloat, safeLeft: CGFloat, safeRight: CGFloat, adjLeft: CGFloat, adjRight: CGFloat) = (0, 0, 0, 0, 0)
 
     var dateFormatter: DateFormatter = DateFormatter()
@@ -252,7 +253,23 @@ extension NewsViewController { // Get Data
             let packageListManager = PackageListManager.shared
             // 必须先加载软件源中的软件包，否则已有历史记录也会被解析成空列表。
             packageListManager.initWait()
-            guard let stubs = DatabaseManager.shared.packageStubs() else {
+            let snapshot: [PackageStub]?
+            do {
+                snapshot = try DatabaseManager.shared.packageStubs()
+            } catch {
+                NSLog("[Sileo] Could not read package history: %@", error.localizedDescription)
+                DispatchQueue.main.async {
+                    self.didFailToLoad = true
+                    // 保留上次成功加载的分组，只在没有内容时显示重试提示。
+                    if self.sections.isEmpty {
+                        self.collectionView.reloadData()
+                    }
+                    self.activityIndicatorView.stopAnimating()
+                    self.collectionView.isHidden = false
+                }
+                return
+            }
+            guard let stubs = snapshot else {
                 DispatchQueue.main.async {
                     self.reloadOnForeground = true
                     if UIApplication.shared.applicationState == .active {
@@ -311,6 +328,7 @@ extension NewsViewController { // Get Data
             DispatchQueue.main.async {
                 // Set our final new dictionary
                 // We do this on the main thread to avoid a mismatch somehow
+                self.didFailToLoad = false
                 self.sections = master
                 self.timestamps = Array(master.keys).sorted { $0 > $1 }
                 self.collectionView.reloadData()
@@ -358,7 +376,10 @@ extension NewsViewController: UICollectionViewDelegateFlowLayout { // Collection
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         switch currentSection(indexPath.section) {
         case .news: return collectionView.dequeueReusableCell(withReuseIdentifier: "NewsArticlesHeader", for: indexPath)
-        case .placeholder: return collectionView.dequeueReusableCell(withReuseIdentifier: "NewsPlaceholderCell", for: indexPath)
+        case .placeholder:
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "NewsPlaceholderCell", for: indexPath)
+            (cell as? NewsPlaceholderCollectionViewCell)?.configure(readFailed: didFailToLoad)
+            return cell
         case .packages:
             guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "PackageCollectionViewCell",
                                                                 for: indexPath) as? PackageCollectionViewCell,
@@ -422,6 +443,10 @@ extension NewsViewController: UICollectionViewDelegateFlowLayout { // Collection
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         collectionView.deselectItem(at: indexPath, animated: true)
+        if currentSection(indexPath.section) == .placeholder && didFailToLoad {
+            reloadData()
+            return
+        }
         if currentSection(indexPath.section) != .packages { return }
         let viewController = self.controller(indexPath: indexPath)
         self.navigationController?.pushViewController(viewController, animated: true)
@@ -437,6 +462,8 @@ extension NewsViewController: UICollectionViewDelegateFlowLayout { // Collection
             }
             return
         } else if currentSection == .packages {
+            // 队列变化通知只刷新可见单元格，重新显示缓存单元格时也要同步徽标。
+            (cell as? PackageCollectionViewCell)?.refreshState()
             markAsSeen(indexPath)
         }
     }
