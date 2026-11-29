@@ -14,10 +14,10 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Select Xcode 27 beta
+      - name: Select latest Xcode
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: '27-beta'
+          xcode-version: latest
 
       - name: Show build environment
         run: |
